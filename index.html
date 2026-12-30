@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ur">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#063c2e">
+  <meta name="description" content="HUDANEST — Your Home for Islamic Guidance">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>HUDANEST | ہُدیٰ نیسٹ</title>
+  <style>
+    :root{--green:#063c2e;--green2:#0b5741;--gold:#d8b45a;--cream:#fbf7e9;--ink:#18352c}
+    *{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Naskh Arabic",sans-serif}
+    header{background:linear-gradient(145deg,#03291f,var(--green2));color:#fff;padding:25px 18px 22px;border-bottom:3px solid var(--gold);text-align:center}
+    .mark{width:66px;height:66px;margin:auto auto 9px;border:2px solid var(--gold);border-radius:22px;display:grid;place-items:center;font-size:34px;color:var(--gold);background:#ffffff0d}
+    h1{font-family:Georgia,serif;font-size:27px;color:#f1d58b;margin:4px 0}
+    .arabic{font-size:22px;color:#fff;margin:2px}
+    .tag{font-size:12px;letter-spacing:.7px;color:#e9dfc2;margin-top:7px}
+    main{max-width:760px;margin:auto;padding:17px 14px 90px}
+    .greeting{background:white;border:1px solid #e8dfc8;border-radius:17px;padding:15px;margin-bottom:16px;box-shadow:0 4px 15px #153b2b0b}
+    .greeting strong{color:var(--green);font-size:17px}.greeting p{margin:7px 0 0;font-size:13px;color:#65746c}
+    .section-title{font-size:16px;font-weight:750;color:var(--green);margin:18px 3px 11px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    button.tile{border:1px solid #e5d6a8;border-radius:16px;background:#fff;padding:15px 10px;text-align:center;min-height:112px;color:var(--ink);box-shadow:0 3px 10px #153b2b0a}
+    .tile .ico{font-size:28px;display:block;margin-bottom:6px}.tile b{display:block;color:var(--green);font-size:14px}.tile small{color:#77847c;font-size:11px}
+    .daily{margin-top:16px;border-radius:16px;padding:16px;background:linear-gradient(135deg,#0a4b38,#063326);color:#fff;border:1px solid var(--gold)}
+    .daily small{color:#f0d78e}.daily p{font-size:14px;line-height:1.6;margin:8px 0 0}
+    .panel{display:none;background:#fff;border:1px solid #e7dec9;border-radius:17px;padding:17px;margin-top:14px}
+    .panel.active{display:block}.panel h2{color:var(--green);margin:0 0 10px;font-size:20px}
+    .panel p,.panel li{font-size:14px;line-height:1.7}.back{border:0;background:#e9f0eb;color:var(--green);padding:9px 13px;border-radius:10px;font-weight:700;margin-bottom:12px}
+    .notice{background:#fff7df;border-left:3px solid var(--gold);padding:11px;border-radius:8px;font-size:12px;line-height:1.6;color:#67572e}
+    .counter{text-align:center;padding:15px}.count{font-size:54px;color:var(--green);font-weight:800;margin:10px}
+    .action{border:0;border-radius:12px;padding:12px 18px;background:var(--green);color:white;font-weight:700;margin:5px}
+    nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e4decf;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+    nav button{background:none;border:0;color:#66756c;font-size:11px;padding:4px 10px}nav button span{display:block;font-size:19px;margin-bottom:2px}
+    footer{text-align:center;color:#89938b;font-size:11px;padding:20px}
+  </style>
+</head>
+<body>
+<header>
+  <div class="mark">☾</div>
+  <h1>HUDANEST</h1>
+  <div class="arabic" dir="rtl">ہُدیٰ نیسٹ</div>
+  <div class="tag">YOUR HOME FOR ISLAMIC GUIDANCE</div>
+</header>
+<main>
+  <section id="homeView">
+    <div class="greeting"><strong dir="rtl">السلام علیکم ورحمۃ اللہ</strong><p>Welcome to HUDANEST. Learn, read and grow with authentic Islamic knowledge.</p></div>
+    <div class="section-title">Explore Islamic Learning</div>
+    <div class="grid">
+      <button class="tile" onclick="openPanel('quran')"><span class="ico">📖</span><b>Al-Quran Kareem</b><small>قرآنِ کریم</small></button>
+      <button class="tile" onclick="openPanel('hadith')"><span class="ico">📚</span><b>Hadith Collection</b><small>احادیث</small></button>
+      <button class="tile" onclick="openPanel('duas')"><span class="ico">🤲</span><b>Duas & Azkar</b><small>دعائیں اور اذکار</small></button>
+      <button class="tile" onclick="openPanel('prayer')"><span class="ico">🕌</span><b>Namaz & Wuzu</b><small>نماز اور وضو</small></button>
+      <button class="tile" onclick="openPanel('tasbeeh')"><span class="ico">📿</span><b>Digital Tasbeeh</b><small>ڈیجیٹل تسبیح</small></button>
+      <button class="tile" onclick="openPanel('names')"><span class="ico">✨</span><b>99 Names of Allah</b><small>اسماء الحسنیٰ</small></button>
+      <button class="tile" onclick="openPanel('times')"><span class="ico">🌙</span><b>Prayer Times</b><small>اوقاتِ نماز</small></button>
+      <button class="tile" onclick="openPanel('qibla')"><span class="ico">🧭</span><b>Qibla Direction</b><small>قبلہ</small></button>
+    </div>
+    <div class="daily"><small>DAILY REMINDER</small><p>Seek beneficial knowledge and verify what you learn from reliable sources.</p></div>
+  </section>
+
+  <section class="panel" id="quran"><button class="back" onclick="goHome()">← Home</button><h2>Al-Quran Kareem</h2><p>Browse all 114 Surahs, read Arabic text, translations and recitations.</p><div class="notice">Quran text, translations and audio will be connected from verified sources in the next development stage. This starter does not yet contain the complete Quran.</div></section>
+  <section class="panel" id="hadith"><button class="back" onclick="goHome()">← Home</button><h2>Hadith Collection</h2><p>Planned collections: Sahih al-Bukhari, Sahih Muslim and other recognized books, with book/chapter references and grading where applicable.</p><div class="notice">Hadith wording, numbering and authenticity labels must be checked against reliable editions before publication.</div></section>
+  <section class="panel" id="duas"><button class="back" onclick="goHome()">← Home</button><h2>Duas & Azkar</h2><p>Planned categories: morning and evening adhkar, daily duas, travel, sleep and meals — with Arabic, translation and references.</p><div class="notice">Dua text and references will be verified before being added to the public release.</div></section>
+  <section class="panel" id="prayer"><button class="back" onclick="goHome()">← Home</button><h2>Namaz & Wuzu Guide</h2><p>Step-by-step learning guides for wuzu and salah, including prayer units and recitations.</p><div class="notice">Some fiqh details differ between schools of thought. The guide should clearly identify its scholarly sources and explain differences respectfully.</div></section>
+  <section class="panel" id="tasbeeh"><button class="back" onclick="goHome()">← Home</button><h2>Digital Tasbeeh</h2><div class="counter"><div class="count" id="count">0</div><button class="action" onclick="addCount()">+ Count</button><button class="action" onclick="resetCount()">Reset</button></div></section>
+  <section class="panel" id="names"><button class="back" onclick="goHome()">← Home</button><h2>99 Names of Allah</h2><p>A searchable learning section with Arabic names, transliteration and meanings will be added after source verification.</p></section>
+  <section class="panel" id="times"><button class="back" onclick="goHome()">← Home</button><h2>Prayer Times</h2><p>Prayer times need your location and a selected calculation method. We will add this with clear location permission and settings.</p></section>
+  <section class="panel" id="qibla"><button class="back" onclick="goHome()">← Home</button><h2>Qibla Direction</h2><p>Qibla compass feature will require device location and compass sensor support. Calibration guidance will be included.</p></section>
+  <footer>HUDANEST • Learning with care and authentic references</footer>
+</main>
+<nav>
+  <button onclick="goHome()"><span>⌂</span>Home</button>
+  <button onclick="openPanel('quran')"><span>📖</span>Quran</button>
+  <button onclick="openPanel('duas')"><span>🤲</span>Duas</button>
+  <button onclick="openPanel('tasbeeh')"><span>📿</span>Tasbeeh</button>
+</nav>
+<script>
+  let count=0;
+  function openPanel(id){document.getElementById('homeView').style.display='none';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+  function goHome(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('homeView').style.display='block';window.scrollTo(0,0)}
+  function addCount(){count++;document.getElementById('count').textContent=count}
+  function resetCount(){count=0;document.getElementById('count').textContent=count}
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "HUDANEST",
+  "short_name": "HUDANEST",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbf7e9",
+  "theme_color": "#063c2e",
+  "description": "Your Home for Islamic Guidance",
+  "icons": []
+}
